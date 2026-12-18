@@ -1,0 +1,103 @@
+/* 标题、工具栏、导航和页脚 */
+#root {
+	.v-toolbar__title {
+		color: var(--color-text-override--emphasized);
+		user-select: none;
+		-webkit-user-select: none;
+	}
+
+	.v-application button.primary,
+	.v-application .blue.darken-2 {
+		background-color: var(--color-primary-override) !important;
+		border-color: var(--color-primary-override) !important;
+	}
+
+	.v-application a,
+	.page-header-section .page-edit-shortcuts .v-btn .v-icon,
+	.v-main .contents h1,
+	.v-main .contents h2,
+	.v-main .contents h3,
+	.v-main .contents h4,
+	.v-main .contents h5,
+	.v-main .contents h6 {
+		color: var(--color-primary-override) !important;
+	}
+
+	.v-main .contents h1,
+	.v-main .contents h2,
+	.v-main .contents h3,
+	.v-main .contents h4,
+	.v-main .contents h5,
+	.v-main .contents h6 {
+		font-weight: 600;
+		margin-top: 1.25rem;
+	}
+
+	.v-main .contents h1::after,
+	.v-main .contents h2::after,
+	.v-main .contents h3::after,
+	.v-main .contents h4::after,
+	.v-main .contents h5::after,
+	.v-main .contents h6::after {
+		content: none !important;
+	}
+
+	.__bar-is-vertical {
+		background: var(--color-surface-4) !important;
+	}
+
+	.__rail-is-vertical,
+	.__bar-is-vertical {
+		width: 4px !important;
+	}
+
+	.v-application .primary.v-navigation-drawer {
+		border-color: var(--color-surface-3) !important;
+		border-right: 1px solid;
+	}
+
+	.v-application .deep-purple,
+	.v-application .blue.darken-3,
+	.v-application .grey.darken-5,
+	.v-application .grey.darken-4-d4,
+	.v-application .primary {
+		background-color: var(--color-surface-1) !important;
+	}
+
+	.v-application .grey.lighten-3,
+	.v-application .grey.lighten-4,
+	.v-application .grey.darken-4-l3 {
+		background-color: var(--color-surface-2) !important;
+	}
+
+	.v-navigation-drawer .v-list .mdi:before,
+	.v-navigation-drawer .v-list--dense .v-list-item .v-list-item__title {
+		color: var(--color-text-override) !important;
+	}
+
+	.v-list-item--link:before {
+		background-color: var(--color-primary-override) !important;
+	}
+
+	.v-navigation-drawer .theme--dark.v-subheader {
+		color: var(--color-text-override--emphasized) !important;
+	}
+
+	.v-application .black {
+		background-color: var(--color-surface-0) !important;
+		border-color: var(--color-surface-3) !important;
+		border-bottom: 1px solid;
+	}
+
+	.v-btn:before {
+		background-color: var(--color-primary-override) !important;
+	}
+
+	.v-application .v-footer .caption {
+		text-align: center;
+	}
+
+	.v-application v-footer .caption span:last-child {
+		opacity: 0.5;
+	}
+}

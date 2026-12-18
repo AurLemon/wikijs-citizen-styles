@@ -1,0 +1,125 @@
+// 搜索面板可能脱离布局挂载。使用半透明底色，让禁用模糊的浏览器也能阅读。
+.wiki-root {
+	.header-search-field {
+		background: var(--cit-field) !important;
+		color: var(--cit-muted) !important;
+		border: 1px solid transparent;
+	}
+	.header-search-field:focus-within {
+		border-color: var(--cit-link);
+	}
+	.header-search-input {
+		color: var(--cit-ink) !important;
+		font-family: var(--cover-font-family);
+	}
+	.header-search-input::placeholder,
+	.header-search-lead,
+	.header-search-kbd {
+		color: var(--cit-muted) !important;
+		opacity: 1 !important;
+		border-color: var(--cit-thumb) !important;
+	}
+	.searchpanel {
+		background: color-mix(
+			in srgb,
+			var(--cit-paper) 94%,
+			transparent
+		) !important;
+		color: var(--cit-ink) !important;
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+		border-color: var(--cit-line) !important;
+	}
+	.searchpanel-header,
+	.searchpanel-tips {
+		color: var(--cit-muted);
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.wiki-root .searchpanel {
+		animation: citizen-search 160ms ease-out;
+	}
+	@keyframes citizen-search {
+		from {
+			opacity: 0.65;
+			translate: 0 -4px;
+		}
+		to {
+			opacity: 1;
+			translate: 0 0;
+		}
+	}
+}
+// 焦点轮廓由整个搜索框呈现，避免输入区域再出现一个矩形框。
+.wiki-root .header-search-field:focus-within {
+	box-shadow: 0 0 0 2px var(--cit-tint);
+}
+.wiki-root .header-search-input:focus-visible {
+	outline: none;
+}
+// 回车后的完整结果页与顶栏的联想下拉是两套组件。
+.wiki-root .layout-search {
+	background: var(--cit-panel);
+	&::before,
+	&::after {
+		content: none;
+	}
+	.layout-search-back,
+	.layout-search-back .w-btn {
+		color: var(--cit-muted) !important;
+	}
+	.layout-search-card,
+	.layout-search-sd,
+	.section-header {
+		background: var(--cit-paper);
+		color: var(--cit-ink);
+		border-color: var(--cit-line);
+		box-shadow: none;
+	}
+	.layout-search-card {
+		border: 1px solid var(--cit-line);
+	}
+	.layout-search-sd {
+		background: var(--cit-panel);
+	}
+	.section-header {
+		color: var(--cit-link);
+	}
+	.text-highlight {
+		color: var(--cit-muted);
+		border-color: var(--cit-line);
+	}
+	.layout-search-results .w-item:hover {
+		background: var(--cit-tint);
+	}
+	.layout-search-results .w-avatar {
+		background: var(--cit-link) !important;
+		color: var(--cit-paper) !important;
+	}
+}
+
+// 搜索模块按需加载，选择器要比模块内的明暗规则更具体。
+body.wiki-root .layout-search {
+	background: var(--cit-panel);
+	.section-header {
+		background: var(--cit-field);
+		color: var(--cit-link);
+	}
+	.w-select-trigger,
+	.w-field-well {
+		background: var(--cit-paper) !important;
+		color: var(--cit-ink);
+		border: 1px solid var(--cit-line);
+		box-shadow: none !important;
+		&:focus-within,
+		&:hover {
+			border-color: var(--cit-link);
+		}
+	}
+	.w-field-input::placeholder,
+	.w-item-label--caption,
+	.text-grey {
+		color: var(--cit-muted) !important;
+		opacity: 1;
+	}
+}

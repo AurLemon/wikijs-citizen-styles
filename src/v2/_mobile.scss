@@ -1,0 +1,33 @@
+/* 移动端编辑入口与滚动区域 */
+#root {
+	@media screen and (max-width: 960px) {
+		.v-toolbar__content
+			button.v-btn.v-btn--icon.v-size--default:has(
+				.mdi-file-document-edit-outline
+			),
+		.v-toolbar__content
+			button.v-btn.v-btn--icon.v-size--default:has(
+				.mdi-file-document-edit-outline
+			)
+			~ .theme--dark.v-divider,
+		.v-toolbar__content
+			button.v-btn.v-btn--icon.v-size--default:has(.mdi-text-box-plus-outline),
+		.v-toolbar__content
+			button.v-btn.v-btn--icon.v-size--default:has(.mdi-text-box-plus-outline)
+			~ .theme--dark.v-divider {
+			display: none;
+		}
+
+		.v-application footer.grey.lighten-3 {
+			padding: 20px 10px;
+		}
+
+		.__panel {
+			padding-bottom: 7rem !important;
+		}
+
+		.__rail-is-vertical {
+			display: none !important;
+		}
+	}
+}

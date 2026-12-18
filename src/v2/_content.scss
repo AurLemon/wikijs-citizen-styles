@@ -1,0 +1,51 @@
+/* 正文、代码和卡片 */
+#root {
+	.v-main .contents {
+		color: var(--color-text-override) !important;
+
+		pre,
+		code {
+			color: var(--color-text-override--subtle) !important;
+			background-color: var(--color-surface-1) !important;
+			padding: 0px 4px !important;
+		}
+
+		.prismjs {
+			padding: 1rem 1rem 1rem 3rem !important;
+		}
+	}
+
+	.v-application .grey--text.text--darken-3 {
+		color: var(--color-text-override--subtle) !important;
+		caret-color: var(--color-text-override--subtle) !important;
+	}
+
+	.v-main__wrap {
+		background-color: var(--color-surface-0);
+	}
+
+	.v-application code {
+		padding: unset !important;
+		text-shadow: none !important;
+	}
+
+	.v-sheet.v-card:not(.v-sheet--outlined) {
+		box-shadow: 0 0 24px var(--color-surface-2);
+	}
+
+	div.code-toolbar > .toolbar button {
+		background: transparent !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+	}
+
+	.contents hr {
+		background-color: var(--color-surface-2) !important;
+	}
+
+	.contents div > p,
+	.v-main .contents ol,
+	.v-main .contents ul:not(.tabset-tabs) {
+		padding-top: 0.5rem !important;
+	}
+}

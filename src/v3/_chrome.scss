@@ -1,0 +1,231 @@
+// 只改阅读布局。保留原生抽屉、折叠顶栏和工具按钮的事件及定位。
+.wiki-root .w-layout--page {
+	font-family: var(--cover-font-family);
+	.site-header-wrap,
+	.site-header,
+	.page-breadcrumbs,
+	.page-header,
+	.page-view-tabs,
+	.page-article-col,
+	.page-container-body {
+		background: var(--cit-paper) !important;
+		color: var(--cit-ink) !important;
+		box-shadow: none !important;
+		border-color: var(--cit-line) !important;
+	}
+	.site-header {
+		border-bottom: 1px solid var(--cit-line);
+	}
+	.site-title,
+	.page-header-title {
+		font-family: inherit;
+		color: var(--cit-strong);
+		font-weight: 650;
+		letter-spacing: -0.02em;
+	}
+	.site-title {
+		user-select: none;
+	}
+	.site-header .w-btn,
+	.sidebar-actions .w-btn,
+	.page-header-actions .w-btn {
+		color: var(--cit-muted) !important;
+	}
+	.site-header .header-login-btn {
+		background: var(--cit-tint) !important;
+		color: var(--cit-link) !important;
+	}
+	.site-header .w-btn:hover,
+	.sidebar-actions .w-btn:hover,
+	.page-header-actions .w-btn:hover {
+		background-color: var(--cit-field) !important;
+		color: var(--cit-link) !important;
+	}
+	.w-drawer.bg-sidebar,
+	.page-sidebar,
+	.site-footer {
+		background: var(--cit-panel) !important;
+		color: var(--cit-ink) !important;
+		border-color: var(--cit-line) !important;
+		box-shadow: none;
+	}
+	.w-drawer.bg-sidebar {
+		border-inline-end: 1px solid var(--cit-line);
+	}
+	.sidebar-actions {
+		background: none !important;
+		border-bottom: 1px solid var(--cit-line);
+		box-shadow: none !important;
+	}
+	.sidebar-nav .w-item,
+	.sidebar-nav .w-list {
+		color: var(--cit-ink) !important;
+	}
+	.sidebar-nav .w-item-section--side,
+	.sidebar-nav-header,
+	.sidebar-nav .w-icon,
+	.page-toc-link,
+	.page-header-subtitle,
+	.page-breadcrumbs .text-grey-6,
+	.page-sidebar .text-grey,
+	.page-sidebar .text-grey-7 {
+		color: var(--cit-muted) !important;
+	}
+	.sidebar-nav-header {
+		font-weight: 600;
+	}
+	.sidebar-nav .w-item {
+		margin-inline: 8px;
+		border-radius: 6px;
+		padding-inline: 10px;
+	}
+	.sidebar-nav .w-item:hover {
+		background: var(--cit-field) !important;
+	}
+	// Vue Router 也会匹配所有指向根路径的占位项，只标记具体文章。
+	.sidebar-nav .w-item-section--main {
+		color: inherit !important;
+	}
+	.sidebar-nav
+		.w-item:not([href='/']):is(
+			.router-link-exact-active,
+			[aria-current='page'],
+			.is-active
+		) {
+		background: var(--cit-tint) !important;
+		color: var(--cit-link) !important;
+		font-weight: 600;
+	}
+	.sidebar-nav .w-hairline,
+	.sidebar-actions-sep {
+		background: var(--cit-line) !important;
+	}
+	.page-view-tab {
+		background: none !important;
+		box-shadow: none !important;
+		color: var(--cit-muted) !important;
+		border-color: transparent !important;
+		border-radius: 0;
+	}
+	.page-view-tab.is-active {
+		color: var(--cit-link) !important;
+		box-shadow: inset 0 -2px var(--cit-link) !important;
+	}
+	.page-toc-item--active .page-toc-link,
+	.page-toc-link:hover,
+	.w-breadcrumbs__el:hover,
+	.site-footer a {
+		color: var(--cit-link) !important;
+	}
+	.site-footer {
+		text-align: center;
+		border-top: 1px solid var(--cit-line);
+	}
+	.site-footer-line,
+	.site-footer-extra {
+		color: var(--cit-muted) !important;
+	}
+	.page-progress-bar {
+		background: var(--cit-link) !important;
+	}
+}
+.wiki-root {
+	.corner-btn {
+		background: var(--cit-link) !important;
+		color: var(--cit-paper) !important;
+	}
+	.w-layout--page .page-container,
+	.w-layout--page .page-container-scrl {
+		background: var(--cit-paper);
+	}
+	.w-layout--page .page-sidebar {
+		border-inline-start: 1px solid var(--cit-line);
+	}
+	.w-layout--page .page-toc-list {
+		background: transparent;
+	}
+	.w-layout--page .sidebar-nav .w-list .w-item.router-link-exact-active::after {
+		content: none;
+	}
+}
+// 右侧操作列与目录并排，编辑态保留 Wiki.js 自带的状态色。
+.wiki-root .w-layout--page {
+	.page-actions:not(.is-editor) {
+		background: var(--cit-panel);
+		border-color: var(--cit-line);
+	}
+	.page-actions:not(.is-editor) .w-btn,
+	.page-breadcrumbs .w-breadcrumbs__el {
+		color: var(--cit-muted) !important;
+	}
+	.page-actions:not(.is-editor) .w-btn:hover {
+		color: var(--cit-link) !important;
+	}
+	.w-card {
+		background: var(--cit-paper);
+		border: 1px solid var(--cit-line);
+		box-shadow: 0 3px 12px rgb(0 30 50 / 5%);
+	}
+	.w-btn.bg-primary {
+		background: var(--cit-link) !important;
+		color: var(--cit-paper) !important;
+	}
+	.page-container-body {
+		padding-inline: clamp(1rem, 2.2vw, 2.5rem);
+	}
+}
+
+// WBtn 把 deep-orange-9 写到行内变量，文字和半透明底色需要一起覆盖。
+// 仅处理编辑和建议编辑，不改变保存、取消或删除的语义色。
+.wiki-root .w-layout--page {
+	.page-header-actions .w-btn.acrylic-btn:has([data-icon='la:edit']) {
+		--w-btn-color: var(--cit-link) !important;
+		color: var(--cit-link) !important;
+		background-color: var(--cit-tint) !important;
+		&:hover:not(:disabled) {
+			background-color: color-mix(
+				in srgb,
+				var(--cit-link) 19%,
+				var(--cit-paper)
+			) !important;
+		}
+	}
+
+	// 浅色侧栏上取消 WBar 的黑色蒙层。深色保留原来的底色。
+	.sidebar-footerbtns {
+		border-top: 1px solid var(--cit-line);
+		color: var(--cit-ink) !important;
+	}
+	.sidebar-footerbtns > .w-btn,
+	.w-drawer .w-btn[aria-label='Edit Nav'] {
+		--w-btn-color: var(--cit-link) !important;
+		color: var(--cit-ink) !important;
+		&:hover {
+			color: var(--cit-link) !important;
+			background-color: var(--cit-tint) !important;
+		}
+	}
+
+	// 原分隔线由 ::after 叠画两种颜色，改成和侧栏边框一致的单线。
+	.page-sidebar .w-separator:not(.w-hairline--vertical) {
+		height: 1px;
+		background: var(--cit-line);
+		&::after {
+			content: none;
+		}
+	}
+}
+.wiki-root.body--light .w-layout--page .sidebar-footerbtns {
+	background: var(--cit-field);
+}
+
+// 语言和浏览菜单挂载在布局外；链接页的空状态需要独立覆盖灰阶工具类。
+body.wiki-root .w-menu.translucent-menu {
+	background: var(--cit-paper) !important;
+	color: var(--cit-ink) !important;
+	border: 1px solid var(--cit-line);
+	box-shadow: 0 5px 16px rgb(0 20 30 / 12%);
+}
+.wiki-root .page-links :is(.text-grey-6, .text-grey-7) {
+	color: var(--cit-muted) !important;
+}

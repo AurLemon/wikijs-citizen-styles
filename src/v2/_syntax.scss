@@ -1,0 +1,18 @@
+/* Prism 语法与选区 */
+#root {
+	.token.builtin,
+	.token.constant,
+	.token.keyword,
+	.token.property,
+	.token.selector,
+	.token.symbol {
+		color: #bca700;
+	}
+
+	code[class*='language-']::selection,
+	code[class*='language-'] ::selection,
+	pre[class*='language-']::selection,
+	pre[class*='language-'] ::selection {
+		background: hsla(var(--color-primary-override__h), 5%, 54%, 22%);
+	}
+}

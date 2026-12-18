@@ -1,0 +1,78 @@
+// 保留 v2 的字体与 HSL 入口。外部 @import 和字体声明可以放在本文件的编译结果之前。
+:root {
+	--cover-font-family: system-ui, sans-serif;
+	--color-primary-override__h: 200;
+	--color-primary-override__s: 55%;
+	--color-primary-override__l: 48%;
+	--color-primary-override: hsl(
+		var(--color-primary-override__h) var(--color-primary-override__s)
+			var(--color-primary-override__l)
+	);
+}
+
+// Wiki.js 自己处理系统偏好和手动切换，以最终的 body 类为准。
+body.wiki-root {
+	--cit-paper: #fff;
+	--cit-panel: #f6f8fa;
+	--cit-field: #eef2f5;
+	--cit-line: #dce3e8;
+	--cit-thumb: #b5c1ca;
+	--cit-ink: #223440;
+	--cit-strong: #10212c;
+	--cit-muted: #526675;
+	--cit-link: color-mix(in srgb, var(--color-primary-override) 73%, #002e49);
+	--cit-keyword: #855b06;
+	--cit-string: #177052;
+	--cit-literal: #82479a;
+	color-scheme: light;
+	&.body--dark {
+		color-scheme: dark;
+		--cit-paper: #131c22;
+		--cit-panel: #19252d;
+		--cit-field: #21313c;
+		--cit-line: #30424e;
+		--cit-thumb: #516976;
+		--cit-ink: #d4e1e8;
+		--cit-strong: #f1f6fa;
+		--cit-muted: #a6bac7;
+		--cit-link: color-mix(in srgb, var(--color-primary-override) 48%, #c7f0ff);
+		--cit-keyword: #ebc579;
+		--cit-string: #81d8b1;
+		--cit-literal: #d4aff1;
+	}
+	--cit-tint: color-mix(in srgb, var(--cit-link) 12%, var(--cit-paper));
+	--cit-selection: color-mix(in srgb, var(--cit-link) 26%, transparent);
+	--q-primary: var(--cit-link);
+	--q-header: var(--cit-paper);
+	--q-sidebar: var(--cit-panel);
+	background: var(--cit-paper);
+	color: var(--cit-ink);
+	font-family: var(--cover-font-family);
+	caret-color: var(--cit-link);
+	&::selection,
+	::selection {
+		background: var(--cit-selection);
+	}
+	:focus-visible {
+		outline: 2px solid var(--cit-link);
+		outline-offset: 2px;
+	}
+	&,
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--cit-thumb) transparent;
+	}
+	::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--cit-thumb);
+		border: 2px solid transparent;
+		background-clip: content-box;
+		border-radius: 8px;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background-color: var(--cit-muted);
+	}
+}

@@ -9,40 +9,24 @@ Wiki.js is quite bright by default, and I do not really like its default blue + 
 
 The repository name includes Citizen because this stylesheet borrows some CSS ideas from [mediawiki-skins-Citizen](https://github.com/StarCitizenTools/mediawiki-skins-Citizen/).
 
-## Usage
+## Installation
 
-1. Open the Wiki.js administration panel and click the "Theme" menu on the left.
+Use one file matching your Wiki.js major version. The screenshot above shows v2.
 
-2. Open the downloaded `styles.css` file. Do **not** put it into "CSS Override" because its priority is not high enough. Instead, write a pair of HTML tags in "Head HTML Injection": `<style type="text/css"></style>`.
+| Wiki.js | Output               | Installation                                                                        |
+| ------- | -------------------- | ----------------------------------------------------------------------------------- |
+| 2.x     | `dist/wikijs-v2.css` | In Theme, wrap the CSS in a style element in Body HTML Injection.                   |
+| 3.x     | `dist/wikijs-v3.css` | Paste the CSS directly into the site's theme CSS injection field without HTML tags. |
 
-3. Copy the entire content of `styles.css` into the `style` tag, like `<style type="text/css">...CSS content goes here...</style>`.
+Remove the old theme's style element when migrating. Keep unrelated injections and font imports. Omit the initial charset declaration when appending CSS after existing imports. The reading layout, navigation, table of contents and search follow the Wiki.js appearance switch. Verified on Wiki.js 3.10.1.
 
-## Build
+## Build and customization
 
-- Clone this project with `git clone https://github.com/AurLemon/wikijs-citizen-styles.git`.
+Run `pnpm install --frozen-lockfile`, then `pnpm build` or `pnpm build-css`. Each entry point (`src/v2/styles.scss` and `src/v3/styles.scss`) loads modules in its own folder. Rebuild after editing and update the site's injection.
 
-- The source file is `src/styles.scss`. After setting up the environment and package manager, run `pnpm run build-css`. The built file will be generated at `dist/styles.css`.
+Set `--cover-font-family` and the HSL components `--color-primary-override__h`, `--color-primary-override__s`, `--color-primary-override__l` in the corresponding `_tokens.scss`. For v3, adjust the light and dark palettes there and Highlight.js in `_code.scss`.
 
-## FAQ
-
-**Due to Wiki.js injection limitations, this injected stylesheet does not apply to the administration or login pages.**
-
-To change the primary color, edit `--color-primary-override__h: 200; --color-primary-override__s: 55%; --color-primary-override__l: 48%;` under the `:root` selector in the source file. The theme color uses the HSL color system, and these three CSS variables represent hue, saturation, and lightness.
-
-To change other colors, edit the other CSS variables under the `:root` selector. After editing, rebuild the CSS and apply it again following the usage instructions.
-
-To customize fonts, it is recommended to put the font configuration separately in "CSS Injection". You only need to override the CSS variable `--cover-font-family`, but it must have the highest priority. Example:
-
-```css
-@font-face {
-	font-family: Rubik
-	src: url('https://exmaple.google.cn/Rubik') format('truetype')
-}
-
-:root {
-	--cover-font-family: Rubik, sans-serif !important
-}
-```
+## Prism example for v2
 
 To customize code block colors, put the following CSS after the original stylesheet. `::selection` controls the global selected text color, the `code[class*='language-']::selection` group controls selected text color inside code blocks, and the `.token.*` group controls code highlighting colors.
 

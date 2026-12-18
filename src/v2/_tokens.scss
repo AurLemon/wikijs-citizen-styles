@@ -1,0 +1,60 @@
+/* CSS 变量 */
+:root {
+	--cover-font-family: system-ui, sans-serif;
+	--color-primary-override__h: 200;
+	--color-primary-override__s: 55%;
+	--color-primary-override__l: 48%;
+	--color-primary-override: hsl(
+		var(--color-primary-override__h),
+		var(--color-primary-override__s),
+		var(--color-primary-override__l)
+	);
+	--color-surface-0__s: 3%;
+	--color-surface-0__l: 99%;
+	--color-surface-1__s: 3%;
+	--color-surface-1__l: 95%;
+	--color-surface-2__s: 10%;
+	--color-surface-2__l: 93%;
+	--color-surface-3__s: 10%;
+	--color-surface-3__l: 85%;
+	--color-surface-4__s: 10%;
+	--color-surface-4__l: 74%;
+	--color-surface-0: hsl(
+		var(--color-primary-override__h),
+		var(--color-surface-0__s),
+		var(--color-surface-0__l)
+	);
+	--color-surface-1: hsl(
+		var(--color-primary-override__h),
+		var(--color-surface-1__s),
+		var(--color-surface-1__l)
+	);
+	--color-surface-2: hsl(
+		var(--color-primary-override__h),
+		var(--color-surface-2__s),
+		var(--color-surface-2__l)
+	);
+	--color-surface-3: hsl(
+		var(--color-primary-override__h),
+		var(--color-surface-3__s),
+		var(--color-surface-3__l)
+	);
+	--color-surface-4: hsl(
+		var(--color-primary-override__h),
+		var(--color-surface-4__s),
+		var(--color-surface-4__l)
+	);
+	--color-scrollbar-track: var(--color-surface-0);
+	--color-scrollbar-thumb: var(--color-surface-4);
+	--color-text-override: hsl(var(--color-primary-override__h), 30%, 20%);
+	--color-text-override--emphasized: hsl(
+		var(--color-primary-override__h),
+		85%,
+		5%
+	);
+	--color-text-override--subtle: hsl(
+		var(--color-primary-override__h),
+		30%,
+		35%
+	);
+}

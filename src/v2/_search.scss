@@ -1,0 +1,35 @@
+/* 搜索遮罩及输入框 */
+#root {
+	.search-results {
+		background-color: rgba(0, 0, 0, 0.3);
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+	}
+
+	@keyframes searchResultsReveal {
+		0% {
+			background-color: transparent;
+			padding-top: 32px;
+		}
+
+		to {
+			background-color: rgba(0, 0, 0, 0.3) !important;
+			padding-top: 0;
+		}
+	}
+
+	.theme--dark.v-text-field--solo
+		> .v-input__control
+		> .v-input__slot
+		.v-icon::before,
+	.theme--dark.v-text-field--solo > .v-input__control > .v-input__slot label,
+	.theme--dark.v-input,
+	.theme--dark.v-input input,
+	.theme--dark.v-input textarea {
+		color: var(--color-text-override--subtle) !important;
+	}
+
+	.theme--dark.v-text-field--solo > .v-input__control > .v-input__slot {
+		background: var(--color-surface-2) !important;
+	}
+}

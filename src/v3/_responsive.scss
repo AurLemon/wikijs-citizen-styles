@@ -1,0 +1,46 @@
+// 小屏保留抽屉和搜索入口，宽表格与长代码在正文内独立滚动。
+@media (max-width: 960px) {
+	.wiki-root .w-layout--page {
+		.sidebar-nav {
+			padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+		}
+		.site-footer {
+			padding: 20px 12px calc(3.5rem + env(safe-area-inset-bottom));
+			overflow-wrap: anywhere;
+		}
+		.page-header-title {
+			font-size: 1.5rem;
+			line-height: 1.35;
+		}
+		.page-contents table {
+			display: block;
+			max-width: 100%;
+			overflow-x: auto;
+			// 让宽表按列横向滚动，长描述仍能在单元格内折行。
+			th {
+				white-space: nowrap;
+			}
+			td {
+				min-inline-size: 6em;
+				overflow-wrap: normal;
+				word-break: normal;
+			}
+		}
+		.page-contents :is(pre, img) {
+			max-width: 100%;
+		}
+	}
+}
+// 与 v2 一样收起新建和编辑快捷键，保留更多菜单，不影响编辑中的保存与取消。
+@media (max-width: 960px) {
+	.wiki-root .w-layout--page {
+		.site-header .w-btn:has([data-icon='la:plus-circle']),
+		.page-header-actions:not(.has-editor-actions)
+			.w-btn:has([data-icon='la:edit']) {
+			display: none;
+		}
+		.page-container-body {
+			padding-inline: 12px;
+		}
+	}
+}

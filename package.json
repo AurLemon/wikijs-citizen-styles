@@ -1,12 +1,13 @@
 {
 	"name": "wikijs-citizen-styles",
 	"version": "1.0.5",
-	"description": "A pure-white themed custom override CSS for Wiki.js.",
+	"description": "Citizen-inspired CSS for Wiki.js 2 and 3",
 	"packageManager": "pnpm@10.14.0",
 	"scripts": {
 		"format": "prettier --write .",
 		"lint": "eslint .",
-		"build-css": "sass src/styles.scss dist/styles.css --no-source-map --style=compressed && node -e \"const fs=require('node:fs');const file='dist/styles.css';const css=fs.readFileSync(file,'utf8').replace(/^@charset \\\"UTF-8\\\";/,'');fs.writeFileSync(file,'@charset \\\"UTF-8\\\";'+css);\""
+		"build-css": "node scripts/build.mjs",
+		"build": "pnpm run build-css"
 	},
 	"author": "AurLemon",
 	"license": "MIT",

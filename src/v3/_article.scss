@@ -1,0 +1,73 @@
+// 保留作者插图、提示框的语义颜色和原有标题锚点。
+.wiki-root .page-contents {
+	font-family: var(--cover-font-family) !important;
+	color: var(--cit-ink) !important;
+	line-height: 1.75;
+	:is(h1, h2, h3, h4, h5, h6) {
+		color: var(--cit-link) !important;
+		font-family: inherit;
+		font-weight: 600;
+		line-height: 1.4;
+		margin-block: 1.25em 0.55em;
+		border-color: var(--cit-line);
+		text-wrap: pretty;
+	}
+	:is(h1, h2, h3, h4, h5, h6)::after {
+		background: var(--cit-line);
+	}
+	a:not(.is-broken, .is-invalid, .is-missing, .heading-anchor) {
+		color: var(--cit-link);
+		text-underline-offset: 0.2em;
+	}
+	a:hover {
+		text-decoration: underline;
+	}
+	:is(strong, b) {
+		color: var(--cit-strong);
+	}
+	hr {
+		background: var(--cit-line);
+		border: 0;
+		height: 1px;
+	}
+	:is(ul, ol) > li::marker {
+		color: var(--cit-link);
+	}
+	blockquote:not([class]) {
+		background: var(--cit-panel);
+		border-inline-start: 3px solid var(--cit-link);
+		color: var(--cit-muted);
+	}
+	table {
+		font-variant-numeric: tabular-nums;
+		color: var(--cit-ink);
+		box-shadow: none;
+	}
+	table :is(th, td) {
+		border-color: var(--cit-line) !important;
+	}
+	table th {
+		background: var(--cit-field) !important;
+		color: var(--cit-strong) !important;
+	}
+	table tbody tr:nth-child(even) {
+		background: var(--cit-panel);
+	}
+	table tbody tr:hover {
+		background: var(--cit-tint);
+	}
+}
+.wiki-root .page-contents > :is(h1, h2, h3, h4, h5, h6):first-child {
+	margin-block-start: 0.25em;
+}
+.wiki-root .page-contents {
+	:is(ul, ol) {
+		padding-block-start: 0.5rem;
+	}
+	:is(ul, ol) :is(ul, ol) {
+		padding-block-start: 0;
+	}
+	:is(p, li) {
+		overflow-wrap: anywhere;
+	}
+}

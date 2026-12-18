@@ -1,0 +1,60 @@
+// v3 的代码块用 Highlight.js，行内代码不能继承块级背景和内边距。
+.wiki-root .page-contents {
+	:not(pre) > code,
+	pre.codeblock,
+	pre.hljs {
+		background: var(--cit-field) !important;
+		color: var(--cit-ink) !important;
+		border-radius: 5px;
+	}
+	:not(pre) > code {
+		padding: 0.12em 0.32em;
+		overflow-wrap: anywhere;
+	}
+	pre.codeblock {
+		padding: 1rem;
+		border: 1px solid var(--cit-line);
+		overflow: auto;
+	}
+	pre code {
+		background: transparent !important;
+		color: inherit !important;
+		padding: 0;
+	}
+	pre .code-copy {
+		background: var(--cit-panel);
+		color: var(--cit-muted);
+		border-color: var(--cit-line);
+	}
+	pre .code-copy:hover {
+		color: var(--cit-link);
+	}
+	pre ::selection,
+	pre::selection,
+	code::selection {
+		background: var(--cit-selection) !important;
+	}
+	.hljs
+		:is(
+			.hljs-keyword,
+			.hljs-built_in,
+			.hljs-selector-tag,
+			.hljs-attr,
+			.hljs-symbol,
+			.hljs-property
+		) {
+		color: var(--cit-keyword);
+	}
+	.hljs :is(.hljs-string, .hljs-regexp, .hljs-addition) {
+		color: var(--cit-string);
+	}
+	.hljs :is(.hljs-number, .hljs-literal, .hljs-type) {
+		color: var(--cit-literal);
+	}
+	.hljs :is(.hljs-title, .hljs-name, .hljs-function) {
+		color: var(--cit-link);
+	}
+	.hljs :is(.hljs-comment, .hljs-quote) {
+		color: var(--cit-muted);
+	}
+}
